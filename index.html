@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Bisnis Saya</title>
+    <style>
+        /* CSS Sederhana */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: #444;
+            padding: 10px;
+            text-align: center;
+        }
+        nav button {
+            background-color: #555;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        nav button:hover {
+            background-color: #ffcc00;
+            color: #333;
+        }
+        section {
+            display: none;
+            padding: 40px;
+            background-color: white;
+            margin: 20px auto;
+            max-width: 800px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        #home {
+            display: block; /* Halaman awal ditampilkan */
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        input, select, textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button[type="submit"] {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button[type="submit"]:hover {
+            background-color: #ffcc00;
+            color: #333;
+        }
+        .person-card {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .person-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+        }
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .social-link img {
+            width: 40px;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+        @media (max-width: 600px) {
+            section {
+                padding: 20px;
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>MAS_BERSIH</h1>
+        <p>Pilih menu di bawah untuk menjelajahi.</p>
+    </header>
+
+    <nav>
+        <button onclick="showSection('profil')">Profil Bisnis</button>
+        <button onclick="showSection('pemesanan')">Pemesanan</button>
+        <button onclick="showSection('kemitraan')">Kemitraan</button>
+        <button onclick="showSection('sosial')">Sosial Media</button>
+    </nav>
+
+    <section id="profil">
+        <h2>Profil Bisnis</h2>
+        <p><strong>Nama Bisnis:</strong> Bisnis Jasa Kami</p>
+        <p><strong>Deskripsi:</strong> Kami menyediakan layanan jasa profesional di area Jakarta dan Depok, dengan tim berpengalaman.</p>
+        <p><strong>Daftar Layanan:</strong></p>
+        <ul>
+            <li>Layanan A</li>
+            <li>Layanan B</li>
+            <li>Layanan C</li>
+        </ul>
+        <p><strong>Informasi Kontak:</strong> Email: info@bisniskami.com | Telepon: 0812-3456-7890</p>
+    </section>
+
+    <section id="pemesanan">
+        <h2>Pemesanan</h2>
+        <form id="pemesananForm">
+            <label for="domisili">Pilih Domisili:</label>
+            <select id="domisili" onchange="showAlamat()">
+                <option value="">Pilih...</option>
+                <option value="jakarta">Jakarta</option>
+                <option value="depok">Depok</option>
+            </select>
+            <div id="alamatSection" style="display: none;">
+                <label for="alamat">Alamat Lengkap:</label>
+                <textarea id="alamat" rows="3"></textarea>
+                <button type="button" onclick="showPilihanOrang()">Lanjutkan</button>
+            </div>
+        </form>
+        <div id="pilihanOrang" style="display: none;">
+            <h3>Pilih Penyedia Jasa</h3>
+            <div id="orangList"></div>
+            <div id="pembayaranSection" style="display: none;">
+                <h3>Mode Pembayaran</h3>
+                <select id="pembayaran">
+                    <option value="bank">Transfer Bank</option>
+                    <option value="ewallet">Transfer E-Wallet</option>
+                </select>
+                <button onclick="alert('Pemesanan selesai! Terima kasih.')">Bayar</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="kemitraan">
+        <h2>Kemitraan</h2>
+        <button onclick="showDaftarMitra()">Daftar sebagai Mitra</button>
+        <form id="mitraForm" style="display: none;">
+            <h3>Isi Biodata</h3>
+            <label for="nama">Nama:</label>
+            <input type="text" id="nama">
+            <label for="email">Email:</label>
+            <input type="email" id="email">
+            <label for="telepon">Telepon:</label>
+            <input type="text" id="telepon">
+            <button type="button" onclick="showUploadFoto()">Lanjutkan</button>
+        </form>
+        <div id="uploadFoto" style="display: none;">
+            <h3>Upload Pas Foto</h3>
+            <input type="file" id="pasFoto" accept="image/*">
+            <button onclick="kirimMitra()">Kirim</button>
+        </div>
+        <div id="infoMitra" style="display: none;">
+            <p>Penerimaan sebagai mitra akan diinformasikan melalui email.</p>
+        </div>
+    </section>
+
+    <section id="sosial">
+        <h2>Sosial Media</h2>
+        <div class="social-link">
+            <img src="https://via.placeholder.com/40?text=IG" alt="Instagram">
+            <a href="https://instagram.com/bisniskami" target="_blank">Instagram: @bisniskami</a>
+        </div>
+        <div class="social-link">
+            <img src="https://via.placeholder.com/40?text=FB" alt="Facebook">
+            <a href="https://facebook.com/bisniskami" target="_blank">Facebook: Bisnis Kami</a>
+        </div>
+        <div class="social-link">
+            <img src="https://via.placeholder.com/40?text=TW" alt="Twitter">
+            <a href="https://twitter.com/bisniskami" target="_blank">Twitter: @bisniskami</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Bisnis Kami. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // JavaScript untuk navigasi dan logika
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(sec => sec.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+
+        // Untuk Pemesanan
+        function showAlamat() {
+            const domisili = document.getElementById('domisili').value;
+            if (domisili) {
+                document.getElementById('alamatSection').style.display = 'block';
+            }
+        }
+
+        function showPilihanOrang() {
+            const domisili = document.getElementById('domisili').value;
+            const alamat = document.getElementById('alamat').value;
+            if (alamat) {
+                document.getElementById('pilihanOrang').style.display = 'block';
+                const orangList = document.getElementById('orangList');
+                orangList.innerHTML = ''; // Kosongkan dulu
+
+                // Data dummy berdasarkan domisili
+                let orangData = [];
+                if (domisili === 'jakarta') {
+                    orangData = [
+                        { nama: 'Andi', bio: 'Pengalaman 5 tahun di Jakarta', foto: 'https://via.placeholder.com/100?text=Andi' },
+                        { nama: 'Budi', bio: 'Spesialis Layanan A', foto: 'https://via.placeholder.com/100?text=Budi' }
+                    ];
+                } else if (domisili === 'depok') {
+                    orangData = [
+                        { nama: 'Citra', bio: 'Pengalaman 3 tahun di Depok', foto: 'https://via.placeholder.com/100?text=Citra' },
+                        { nama: 'Dewi', bio: 'Spesialis Layanan B', foto: 'https://via.placeholder.com/100?text=Dewi' }
+                    ];
+                }
+
+                orangData.forEach(orang => {
+                    const card = document.createElement('div');
+                    card.className = 'person-card';
+                    card.innerHTML = `
+                        <img src="${orang.foto}" alt="${orang.nama}">
+                        <div>
+                            <h4>${orang.nama}</h4>
+                            <p>${orang.bio}</p>
+                            <button onclick="pilihOrang()">Pilih</button>
+                        </div>
+                    `;
+                    orangList.appendChild(card);
+                });
+            } else {
+                alert('Isi alamat terlebih dahulu!');
+            }
+        }
+
+        function pilihOrang() {
+            document.getElementById('pembayaranSection').style.display = 'block';
+        }
+
+        // Untuk Kemitraan
+        function showDaftarMitra() {
+            document.getElementById('mitraForm').style.display = 'block';
+        }
+
+        function showUploadFoto() {
+            const nama = document.getElementById('nama').value;
+            const email = document.getElementById('email').value;
+            const telepon = document.getElementById('telepon').value;
+            if (nama && email && telepon) {
+                document.getElementById('uploadFoto').style.display = 'block';
+            } else {
+                alert('Isi biodata lengkap!');
+            }
+        }
+
+        function kirimMitra() {
+            const file = document.getElementById('pasFoto').files[0];
+            if (file) {
+                // Simulasi upload (di dunia nyata, gunakan server)
+                alert('Pas foto terkirim!');
+                document.getElementById('uploadFoto').style.display = 'none';
+                document.getElementById('infoMitra').style.display = 'block';
+            } else {
+                alert('Upload pas foto terlebih dahulu!');
+            }
+        }
+    </script>
+
+</body>
+</html>
